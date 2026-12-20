@@ -3,341 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4b3022">
-<title>MALAZIM | أحياء السادس العلمي</title>
+<title>MALAZIM | منصة ملازم دراسية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe7;color:#30251e;font-family:Tahoma,Arial,sans-serif}
+header{background:#38251d;color:#fff;padding:25px 16px;text-align:center;border-bottom:4px solid #c69b55}
+header h1{margin:0;color:#e8c47e;font-size:32px;letter-spacing:2px}
+header p{margin:10px 0 0;color:#eee}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;border:1px solid #e4d7c5;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px #34271912}
+h2{color:#76502f;margin-top:0;font-size:20px}
+label{display:block;margin:15px 0 8px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border:1px solid #d7c7b2;border-radius:9px;font-size:15px;background:#fff}
+textarea{min-height:160px;resize:vertical;line-height:1.8}
+button{border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:#795331;color:white;width:100%;margin-top:18px}
+.secondary{background:#eee2d1;color:#50351f}
+button:disabled{opacity:.5;cursor:not-allowed}
+#result{line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+#status{margin-top:12px;color:#795331;font-weight:bold}
+footer{text-align:center;padding:25px;color:#846d58}
+</style>
+</head>
+<body>
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<header>
+<h1>MALAZIM</h1>
+<p>منصة ملازم دراسية | اصنع ملزمتك باحتراف</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>📚 إنشاء ملزمة دراسية</h2>
+
+<label>المادة الدراسية</label>
+<select id="subject">
+<option>الأحياء</option>
+<option>الكيمياء</option>
+<option>الفيزياء</option>
+<option>الرياضيات</option>
+<option>اللغة العربية</option>
+<option>اللغة الإنكليزية</option>
+</select>
+
+<label>الصف الدراسي</label>
+<select id="grade">
+<option>السادس العلمي</option>
+<option>الخامس العلمي</option>
+<option>الرابع العلمي</option>
+</select>
+
+<label>عنوان الموضوع</label>
+<input id="topic" placeholder="مثلاً: الجهاز العصبي">
+
+<label>النص الأصلي للدرس (اختياري)</label>
+<textarea id="source" placeholder="الصق نص الدرس هنا... سيبقى النص الأصلي محفوظاً دون تغيير."></textarea>
+
+<label>حجم الملزمة</label>
+<select id="paper">
+<option>A4</option>
+<option>A5</option>
+</select>
+
+<label>إضافة صور تعليمية</label>
+<select id="images">
+<option value="yes">نعم</option>
+<option value="no">لا</option>
+</select>
+
+<button class="primary" id="generate" onclick="generateLesson()">✨ أنشئ الملزمة بالذكاء الاصطناعي</button>
+<p id="status"></p>
+</section>
+
+<section class="card">
+<h2>📖 معاينة الملزمة</h2>
+<div id="result">ستظهر الملزمة هنا بعد إنشائها.</div>
+<button class="secondary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+</section>
+
+</main>
+
+<footer>
+إعداد الأستاذ حسين أحمد الزبيدي<br>
+MALAZIM © 2026
+</footer>
+
+<script>
+// ضع رابط Cloudflare Worker هنا بعد إنشائه
+const API_URL = "ضع_رابط_الخادم_هنا";
+
+async function generateLesson(){
+ const topic=document.getElementById("topic").value.trim();
+ const source=document.getElementById("source").value;
+ const subject=document.getElementById("subject").value;
+ const grade=document.getElementById("grade").value;
+ const paper=document.getElementById("paper").value;
+ const images=document.getElementById("images").value;
+
+ if(!topic){
+  alert("اكتب عنوان الموضوع أولاً");
+  return;
+ }
+
+ if(API_URL==="ضع_رابط_الخادم_هنا"){
+  alert("واجهة الموقع جاهزة، بقي ربط خادم الذكاء الاصطناعي.");
+  return;
+ }
+
+ const button=document.getElementById("generate");
+ const status=document.getElementById("status");
+ const result=document.getElementById("result");
+
+ button.disabled=true;
+ status.textContent="⏳ جاري إنشاء الملزمة...";
+ result.textContent="يرجى الانتظار...";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    topic,source,subject,grade,paper,images
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok) throw new Error(data.error||"حدث خطأ");
+
+  result.textContent=data.content||"لم يصل محتوى من الخادم.";
+  status.textContent="✅ تم إنشاء الملزمة";
+
+  if(data.imageUrl){
+   const img=document.createElement("img");
+   img.src=data.imageUrl;
+   img.alt="صورة تعليمية";
+   img.style="max-width:100%;display:block;margin:20px auto;border-radius:12px";
+   result.appendChild(document.createElement("hr"));
+   result.appendChild(img);
+  }
+
+ }catch(error){
+  status.textContent="❌ "+error.message;
+ }finally{
+  button.disabled=false;
+ }
+}
+</script>
 
 <style>
-:root{
- --brown:#513526;
- --dark:#241a15;
- --gold:#a77c50;
- --cream:#eee4d5;
- --paper:#f8f2e9;
- --line:#241c17;
- --white:#fffdf9;
-}
-
-*{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:'Cairo',sans-serif;
- background:#d5c7b6;
- color:var(--dark);
-}
-
-header{
- background:var(--brown);
- color:white;
- padding:16px 25px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:12px;
- border-bottom:4px solid var(--gold);
-}
-
-.logo{
- font-size:27px;
- font-weight:900;
- letter-spacing:3px;
-}
-
-.logo span{color:#d9b58c}
-
-.header-info{
- font-size:12px;
- color:#eadbca;
-}
-
-.toolbar{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:9px;
- padding:15px;
- background:#e8ddcf;
-}
-
-button,.upload-label{
- border:1px solid var(--brown);
- background:var(--brown);
- color:white;
- padding:10px 17px;
- border-radius:5px;
- font-family:inherit;
- cursor:pointer;
- font-weight:700;
- font-size:12px;
-}
-
-button:hover,.upload-label:hover{
- background:#76543d;
-}
-
-button.light{
- background:transparent;
- color:var(--brown);
-}
-
-input[type=file]{display:none}
-
-.workspace{
- display:flex;
- gap:22px;
- padding:25px;
- justify-content:center;
- align-items:flex-start;
-}
-
-.sidebar{
- width:220px;
- flex-shrink:0;
- background:#f5ede2;
- border:1px solid #a48c76;
- padding:15px;
- position:sticky;
- top:15px;
- border-radius:5px;
-}
-
-.sidebar h3{
- color:var(--brown);
- border-bottom:2px solid var(--gold);
- padding-bottom:10px;
-}
-
-.chapter{
- display:block;
- width:100%;
- text-align:right;
- background:transparent;
- color:var(--dark);
- border:0;
- border-bottom:1px solid #d6c8b8;
- border-radius:0;
- padding:10px 5px;
-}
-
-.chapter.active{
- color:#986b43;
- font-weight:900;
-}
-
-.pages{
- flex:1;
- min-width:0;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:25px;
-}
-
-.page{
- width:210mm;
- min-height:148mm;
- background:var(--paper);
- border:2px solid var(--line);
- padding:10mm;
- position:relative;
- overflow:hidden;
- box-shadow:0 8px 25px #46372c40;
-}
-
-.page:before{
- content:"";
- position:absolute;
- inset:4mm;
- border:1px solid #a68a70;
- pointer-events:none;
-}
-
-.page-inner{
- position:relative;
- z-index:1;
-}
-
-.page-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:2px solid var(--brown);
- padding-bottom:8px;
- margin-bottom:12px;
-}
-
-.page-header span{
- font-size:10px;
- color:#775b45;
- font-weight:800;
-}
-
-.page-title{
- font-size:25px;
- font-weight:900;
- color:var(--brown);
- margin:8px 0;
-}
-
-.subtitle{
- font-size:12px;
- color:#80674f;
-}
-
-.section-title{
- background:var(--brown);
- color:white;
- padding:6px 12px;
- margin:13px 0 8px;
- font-size:14px;
- font-weight:800;
- border-right:5px solid var(--gold);
-}
-
-.content{
- font-size:12px;
- line-height:2;
- white-space:pre-wrap;
-}
-
-.content[contenteditable=true]{
- outline:none;
-}
-
-.content:focus{
- background:#fffaf2;
-}
-
-.science-box{
- border:1px solid var(--brown);
- padding:12px;
- margin:10px 0;
- background:#f0e5d6;
-}
-
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.info-card{
- border:1px solid #90745b;
- padding:10px;
- background:#f5ecdf;
-}
-
-.info-card h4{
- color:var(--brown);
- margin:0 0 5px;
-}
-
-table{
- width:100%;
- border-collapse:collapse;
- font-size:11px;
- margin:10px 0;
-}
-
-td,th{
- border:1px solid #70533e;
- padding:7px;
- text-align:center;
-}
-
-th{
- background:var(--brown);
- color:white;
-}
-
-.cover{
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- min-height:125mm;
-}
-
-.cover-frame{
- width:100%;
- border:3px double var(--brown);
- padding:22px;
-}
-
-.cover h1{
- font-size:48px;
- letter-spacing:5px;
- color:var(--brown);
- margin:0;
-}
-
-.cover h2{
- font-size:24px;
- margin:12px 0;
-}
-
-.cover-photo{
- width:115px;
- height:115px;
- border-radius:50%;
- object-fit:cover;
- border:4px solid var(--gold);
- margin:15px auto;
- display:block;
- background:#e2d5c6;
-}
-
-.author{
- font-size:16px;
- font-weight:900;
- color:var(--brown);
- margin-top:20px;
-}
-
-.page-number{
- position:absolute;
- bottom:6mm;
- left:10mm;
- font-size:10px;
- color:#785c44;
-}
-
-.diagram{
- border:1px dashed #97785c;
- padding:15px;
- text-align:center;
- margin:10px 0;
- background:#f4eadd;
-}
-
-.diagram img{
- max-width:100%;
- max-height:190px;
- object-fit:contain;
-}
-
-.footer{
- text-align:center;
- font-size:9px;
- color:#806b57;
- border-top:1px solid #a68a70;
- padding-top:6px;
- margin-top:15px;
-}
-
-@media(max-width:900px){
- .workspace{flex-direction:column;padding:10px}
- .sidebar{width:100%;position:static}
- .pages{width:100%;overflow-x:auto;align-items:flex-start}
- .page{flex-shrink:0;transform-origin:top right}
-}
-
 @media print{
- @page{
-  size:A5 landscape;
-  margin:0;
- }
- b
+ body{background:white}
+ header{background:white;color:black}
+ .card{box-shadow:none}
+ button,#status{display:none}
+}
+</style>
+
+</body>
+</html>
