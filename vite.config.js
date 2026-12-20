@@ -1,7 +1,8 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  base: '/malazim/',
   plugins: [react()],
   server: {
     host: "0.0.0.0",
@@ -13,4 +14,4 @@ export default defineConfig({
       }
     }
   }
-});
+})
