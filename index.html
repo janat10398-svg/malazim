@@ -2,140 +2,396 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ملازمي | مكتبتي الدراسية</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INDesign AI | مصمم الملازم</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f5f3ff;
- color:#292344;
+:root{--main:#7551a5;--bg:#f3eff9;--ink:#302844}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial}
+header{background:linear-gradient(130deg,#21183e,#684494,#b18bd0);color:white;text-align:center;padding:30px 15px}
+header h1{font-size:29px;margin:8px}
+header p{line-height:1.9}
+main{max-width:1000px;margin:22px auto;padding:12px}
+.panel{background:white;padding:20px;border-radius:18px;margin-bottom:18px;box-shadow:0 5px 20px #21183e12}
+h2{font-size:19px;color:var(--main);border-bottom:1px solid #eee;padding-bottom:10px}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ded4e9;border-radius:10px;background:#fdfcff;font:inherit;color:#302844}
+input[type=color]{height:48px;padding:5px}
+textarea{min-height:90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+button{border:0;border-radius:11px;padding:13px 17px;background:var(--main);color:white;font:inherit;cursor:pointer;margin:5px}
+button.secondary{background:#eee7f6;color:#593a87}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
+.preview{background:white;padding:15px;border-radius:15px;overflow:auto}
+.sheet{margin:auto;width:100%;max-width:650px;min-height:650px;background:#fffdf8;padding:25px;position:relative;box-shadow:0 3px 20px #0001;border:5px double var(--main);color:var(--ink);text-align:center}
+.sheet h1{font-size:30px;margin:22px 0}
+.sheet h2{border:0}
+.teacher{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--main);display:none;margin:15px auto}
+.cover-decoration{font-size:38px;margin:15px}
+.chip{display:inline-block;padding:7px 12px;border-radius:20px;background:#eee7f6;margin:4px}
+.info{background:#f0e9f8;border-right:5px solid var(--main);padding:13px;border-radius:9px;margin:15px 0;line-height:2}
+#fileInfo{font-size:13px;color:#72559a}
+#status{white-space:pre-wrap;line-height:2;color:#7651a4}
+small{color:#777}
+@media print{
+ header,.settings,.actions,.no-print{display:none!important}
+ body{background:white}
+ main{margin:0;padding:0;max-width:none}
+ .preview{padding:0;overflow:visible}
+ .sheet{max-width:none;width:100%;min-height:0;box-shadow:none;margin:0;border-radius:0;page-break-after:always}
 }
-header{
- background:linear-gradient(135deg,#7054b8,#a78bdb);
- color:white;
- text-align:center;
- padding:35px 15px;
- border-radius:0 0 30px 30px;
-}
-header h1{font-size:32px;margin:5px}
-header p{margin:12px 0 0}
-.container{max-width:850px;margin:auto;padding:20px}
-.search{
- width:100%;padding:15px;
- border:2px solid #ddd2f5;
- border-radius:15px;
- font-size:16px;
- outline:none;
- margin:15px 0 25px;
-}
-h2{color:#63469e}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
- gap:15px;
-}
-.card{
- background:white;
- border-radius:18px;
- padding:22px 12px;
- text-align:center;
- box-shadow:0 4px 14px #0000000d;
-}
-.card .emoji{font-size:35px}
-.card h3{margin:12px 0;color:#65499e}
-.card a{
- display:inline-block;
- background:#7657b5;
- color:white;
- text-decoration:none;
- padding:10px 16px;
- border-radius:10px;
- font-size:14px;
-}
-.card a:hover{background:#50358c}
-footer{
- text-align:center;
- padding:25px;
- color:#777;
-}
-#empty{display:none;text-align:center;padding:25px}
 </style>
 </head>
 <body>
 
 <header>
-<h1>📚 ملازمي</h1>
-<p>كل ملازمك وموادك الدراسية في مكان واحد 💜</p>
+<div style="font-size:38px">🎨📚</div>
+<h1>INDesign AI</h1>
+<p>استوديو تصميم الملازم التعليمية والإنفوجرافيك الذكي</p>
+<div>Professional Educational Design Studio</div>
 </header>
 
-<div class="container">
-<input class="search" id="search"
-placeholder="🔍 ابحثي عن مادة..."
-oninput="filterCards()">
+<main>
 
-<h2>📖 المواد الدراسية</h2>
+<div class="panel settings">
+<h2>📂 1. رفع الملفات والصور</h2>
+<label>ملف المحاضرة الأصلي</label>
+<input id="sourceFile" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg">
+<p id="fileInfo">لم يتم اختيار ملف بعد.</p>
 
-<div class="grid" id="subjects">
-
-<div class="card">
-<div class="emoji">📐</div>
-<h3>الرياضيات</h3>
-<a href="math.pdf">عرض الملزمة</a>
+<label>صورة المدرس</label>
+<input id="teacherFile" type="file" accept="image/*">
+<small>اختاري صورة المدرس من هاتفك.</small>
 </div>
 
-<div class="card">
-<div class="emoji">📘</div>
-<h3>اللغة العربية</h3>
-<a href="arabic.pdf">عرض الملزمة</a>
+<div class="panel settings">
+<h2>📚 2. المعلومات الدراسية</h2>
+<div class="grid">
+<div>
+<label>اسم الملزمة</label>
+<input id="bookTitle" value="ملزمتي الإبداعية">
+</div>
+<div>
+<label>اسم المدرس</label>
+<input id="teacherName" placeholder="اسم الأستاذ">
+</div>
+<div>
+<label>نوع المادة</label>
+<select id="subject">
+<option>الأحياء</option><option>الكيمياء</option>
+<option>الفيزياء</option><option>الرياضيات</option>
+<option>اللغة العربية</option><option>اللغة الإنكليزية</option>
+<option>الاجتماعيات</option><option>الحاسوب</option>
+<option>العلوم</option><option>أخرى</option>
+</select>
+</div>
+<div>
+<label>المرحلة الدراسية</label>
+<select id="stage">
+<option>الابتدائية</option><option>الأول المتوسط</option>
+<option>الثاني المتوسط</option><option>الثالث المتوسط</option>
+<option>الرابع العلمي</option><option>الخامس العلمي</option>
+<option>السادس العلمي</option><option>السادس الأدبي</option>
+<option>الجامعة</option><option>أخرى</option>
+</select>
+</div>
+<div>
+<label>السنة الدراسية</label>
+<input id="year" placeholder="2026 - 2027">
+</div>
+<div>
+<label>رقم الطبعة</label>
+<input id="edition" placeholder="الطبعة الأولى">
+</div>
+</div>
 </div>
 
-<div class="card">
-<div class="emoji">🇬🇧</div>
-<h3>اللغة الإنكليزية</h3>
-<a href="english.pdf">عرض الملزمة</a>
+<div class="panel settings">
+<h2>📄 3. حجم الورق واتجاه الصفحة</h2>
+<div class="grid">
+<div>
+<label>حجم الورق</label>
+<select id="paper">
+<option value="A0">A0</option>
+<option value="A1">A1</option>
+<option value="A2">A2</option>
+<option value="A3">A3</option>
+<option value="A4" selected>A4</option>
+<option value="A5">A5</option>
+<option value="A6">A6</option>
+<option value="Letter">Letter</option>
+<option value="Legal">Legal</option>
+<option value="Tabloid">Tabloid</option>
+</select>
+</div>
+<div>
+<label>اتجاه الورق</label>
+<select id="orientation">
+<option value="portrait">عمودي - Portrait</option>
+<option value="landscape">أفقي - Landscape</option>
+</select>
+</div>
+<div>
+<label>هوامش الصفحات</label>
+<select id="margin">
+<option value="10">ضيقة</option>
+<option value="15" selected>متوسطة</option>
+<option value="20">واسعة</option>
+<option value="25">واسعة جداً</option>
+</select>
+</div>
+</div>
 </div>
 
-<div class="card">
-<div class="emoji">🔬</div>
-<h3>العلوم</h3>
-<a href="science.pdf">عرض الملزمة</a>
+<div class="panel settings">
+<h2>🎨 4. الألوان والخطوط</h2>
+<div class="grid">
+<div>
+<label>اللون الرئيسي</label>
+<input type="color" id="primary" value="#7551a5">
+</div>
+<div>
+<label>لون العناوين</label>
+<input type="color" id="headingColor" value="#65418f">
+</div>
+<div>
+<label>لون النص</label>
+<input type="color" id="textColor" value="#302844">
+</div>
+<div>
+<label>لون الخلفية</label>
+<input type="color" id="backgroundColor" value="#fffdf8">
+</div>
+<div>
+<label>لون الإطار</label>
+<input type="color" id="frameColor" value="#a17ac3">
+</div>
+<div>
+<label>لون الزخارف</label>
+<input type="color" id="decorationColor" value="#d0a85b">
+</div>
+<div>
+<label>نوع الخط</label>
+<select id="font">
+<option value="Tahoma">Tahoma</option>
+<option value="Arial">Arial</option>
+<option value="Georgia">Georgia</option>
+<option value="serif">Serif</option>
+</select>
+</div>
+<div>
+<label>حجم الخط</label>
+<select id="fontSize">
+<option value="12">12 صغير</option>
+<option value="14" selected>14 متوسط</option>
+<option value="16">16 كبير</option>
+<option value="18">18 كبير جداً</option>
+</select>
+</div>
+</div>
 </div>
 
-<div class="card">
-<div class="emoji">🌍</div>
-<h3>الاجتماعيات</h3>
-<a href="social.pdf">عرض الملزمة</a>
+<div class="panel settings">
+<h2>🖼️ 5. تصميم الغلاف والإطار</h2>
+<div class="grid">
+<div>
+<label>نمط الغلاف</label>
+<select id="coverStyle">
+<option value="luxury">فاخر ملكي</option>
+<option value="modern">عصري هندسي</option>
+<option value="nature">علمي وطبيعي</option>
+<option value="minimal">بسيط وأنيق</option>
+<option value="academic">أكاديمي كلاسيكي</option>
+</select>
+</div>
+<div>
+<label>شكل الإطار</label>
+<select id="frame">
+<option value="double">إطار مزدوج</option>
+<option value="solid">إطار كلاسيكي</option>
+<option value="dashed">إطار متقطع</option>
+<option value="dotted">إطار منقط</option>
+<option value="groove">إطار بارز</option>
+<option value="none">بدون إطار</option>
+</select>
+</div>
+<div>
+<label>زخرفة الصفحات</label>
+<select id="decoration">
+<option>زخارف هندسية</option>
+<option>زخارف نباتية</option>
+<option>زخارف علمية</option>
+<option>زخارف بسيطة</option>
+<option>بدون زخرفة</option>
+</select>
+</div>
+</div>
+<label>عبارة الغلاف</label>
+<input id="slogan" placeholder="رحلة العلم تبدأ من هنا">
 </div>
 
-<div class="card">
-<div class="emoji">💻</div>
-<h3>الحاسوب</h3>
-<a href="computer.pdf">عرض الملزمة</a>
+<div class="panel settings">
+<h2>🧠 6. إعدادات الإنفوجرافيك العلمي</h2>
+<label>أنواع الرسومات المطلوبة</label>
+<div class="grid">
+<label><input type="checkbox" id="mind" checked> خرائط ذهنية</label>
+<label><input type="checkbox" id="charts" checked> مخططات بيانية</label>
+<label><input type="checkbox" id="illustrations" checked> رسومات علمية</label>
+<label><input type="checkbox" id="tables" checked> جداول مقارنة</label>
+<label><input type="checkbox" id="steps" checked> مخططات خطوات</label>
+<label><input type="checkbox" id="icons" checked> أيقونات توضيحية</label>
+</div>
+<label>وصف الصور والرسومات المطلوبة</label>
+<textarea id="visualNotes" placeholder="مثلاً: رسومات تشريحية، خلايا، أجهزة الجسم، تجارب كيميائية..."></textarea>
+
+<label>محتوى إضافي أو تعليمات</label>
+<textarea id="extra" placeholder="ملاحظات التصميم أو ترتيب الفصول..."></textarea>
 </div>
 
+<div class="panel settings">
+<h2>⚙️ 7. تجهيز التصميم</h2>
+<div class="actions">
+<button onclick="makePreview()">✨ إنشاء معاينة الغلاف</button>
+<button class="secondary" onclick="saveBrief()">📋 تحميل إعدادات المشروع</button>
+<button class="secondary" onclick="window.print()">🖨️ طباعة المعاينة</button>
 </div>
-<p id="empty">لم يتم العثور على المادة 🔍</p>
+<p id="status"></p>
+<small>إنشاء الملزمة كاملة من محتوى الملف وتوليد الصور العلمية يتطلب ربط خدمة ذكاء اصطناعي وخدمة معالجة ملفات.</small>
 </div>
 
-<footer>
-صُنع بكل حب 💜 | موقع ملازمي
-</footer>
+<div class="panel">
+<h2>👁️ معاينة الغلاف</h2>
+<div class="preview">
+<div class="sheet" id="sheet">
+<div class="cover-decoration">✦ ✧ ✦</div>
+<p id="previewStage">المرحلة الدراسية</p>
+<img id="teacherPreview" class="teacher" alt="صورة المدرس">
+<h1 id="previewTitle">ملزمتي الإبداعية</h1>
+<h2 id="previewSubject">الأحياء</h2>
+<div class="info">
+<strong id="previewTeacher">إعداد المدرس</strong>
+<p id="previewSlogan">رحلة العلم تبدأ من هنا</p>
+</div>
+<div class="chip">خرائط ذهنية</div>
+<div class="chip">إنفوجرافيك</div>
+<div class="chip">رسومات علمية</div>
+<div class="cover-decoration">✦ ✧ ✦</div>
+<p id="previewYear">2026 - 2027</p>
+</div>
+</div>
+</div>
+
+</main>
 
 <script>
-function filterCards(){
- const value=document.getElementById('search').value.trim().toLowerCase();
- const cards=document.querySelectorAll('.card');
- let count=0;
- cards.forEach(card=>{
-  const match=card.innerText.toLowerCase().includes(value);
-  card.style.display=match?'block':'none';
-  if(match)count++;
- });
- document.getElementById('empty').style.display=count?'none':'block';
-}
-</script>
+const $=id=>document.getElementById(id);
 
+const sizes={
+A0:[841,1189],A1:[594,841],A2:[420,594],
+A3:[297,420],A4:[210,297],A5:[148,210],
+A6:[105,148],Letter:[215.9,279.4],
+Legal:[215.9,355.6],Tabloid:[279.4,431.8]
+};
+
+let teacherURL='';
+
+$('sourceFile').addEventListener('change',()=>{
+const f=$('sourceFile').files[0];
+$('fileInfo').textContent=f?
+'تم اختيار: '+f.name+' ('+Math.round(f.size/1024)+' KB)':
+'لم يتم اختيار ملف بعد.';
+});
+
+$('teacherFile').addEventListener('change',()=>{
+const f=$('teacherFile').files[0];
+if(!f)return;
+if(teacherURL)URL.revokeObjectURL(teacherURL);
+teacherURL=URL.createObjectURL(f);
+$('teacherPreview').src=teacherURL;
+$('teacherPreview').style.display='block';
+});
+
+function makePreview(){
+const main=$('primary').value;
+const sheet=$('sheet');
+
+sheet.style.setProperty('--main',main);
+sheet.style.borderColor=$('frameColor').value;
+sheet.style.borderStyle=$('frame').value==='none'?'none':$('frame').value;
+sheet.style.background=$('backgroundColor').value;
+sheet.style.color=$('textColor').value;
+sheet.style.fontFamily=$('font').value;
+sheet.style.fontSize=$('fontSize').value+'px';
+
+$('previewTitle').textContent=$('bookTitle').value||'ملزمتي';
+$('previewTitle').style.color=$('headingColor').value;
+$('previewSubject').textContent=$('subject').value;
+$('previewSubject').style.color=$('headingColor').value;
+$('previewTeacher').textContent=$('teacherName').value||'إعداد المدرس';
+$('previewStage').textContent=$('stage').value;
+$('previewYear').textContent=$('year').value;
+$('previewSlogan').textContent=$('slogan').value;
+$('status').textContent='تم تحديث معاينة الغلاف بنجاح. يمكنك تعديل الخيارات وإعادة المعاينة.';
+}
+
+function saveBrief(){
+const fields={
+title:$('bookTitle').value,
+teacher:$('teacherName').value,
+subject:$('subject').value,
+stage:$('stage').value,
+year:$('year').value,
+paper:$('paper').value,
+orientation:$('orientation').value,
+margin:$('margin').value,
+primary:$('primary').value,
+heading:$('headingColor').value,
+text:$('textColor').value,
+background:$('backgroundColor').value,
+frameColor:$('frameColor').value,
+decorationColor:$('decorationColor').value,
+font:$('font').value,
+fontSize:$('fontSize').value,
+cover:$('coverStyle').value,
+frame:$('frame').value,
+decoration:$('decoration').value,
+slogan:$('slogan').value,
+visualNotes:$('visualNotes').value,
+extra:$('extra').value,
+graphics:{
+mind:$('mind').checked,
+charts:$('charts').checked,
+illustrations:$('illustrations').checked,
+tables:$('tables').checked,
+steps:$('steps').checked,
+icons:$('icons').checked
+}
+};
+const blob=new Blob([JSON.stringify(fields,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download='design-settings.json';a.click();
+URL.revokeObjectURL(url);
+$('status').textContent='تم تنزيل إعدادات التصميم.';
+}
+
+function printSetup(){
+let [w,h]=sizes[$('paper').value];
+if($('orientation').value==='landscape')[w,h]=[h,w];
+const style=document.createElement('style');
+style.id='dynamicPrint';
+style.textContent='@media print{@page{size:'+w+'mm '+h+'mm;margin:'+ $('margin').value+'mm}}';
+const old=$('dynamicPrint');
+if(old)old.remove();
+document.head.appendChild(style);
+}
+document.querySelectorAll('input,select').forEach(el=>{
+el.addEventListener('change',()=>{
+if(el.id!=='sourceFile'&&el.id!=='teacherFile')makePreview();
+});
+});
+makePreview();
+window.addEventListener('beforeprint',printSetup);
+</script>
 </body>
 </html>
