@@ -2,424 +2,342 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ملازم دراسية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b3022">
+<title>MALAZIM | أحياء السادس العلمي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+ --brown:#513526;
+ --dark:#241a15;
+ --gold:#a77c50;
+ --cream:#eee4d5;
+ --paper:#f8f2e9;
+ --line:#241c17;
+ --white:#fffdf9;
+}
+
 *{box-sizing:border-box}
-:root{--main:#7551a5;--bg:#f3eff9;--ink:#302844}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial}
-header{background:linear-gradient(130deg,#21183e,#684494,#b18bd0);color:white;text-align:center;padding:30px 15px}
-header h1{font-size:29px;margin:8px}
-header p{line-height:1.9}
-main{max-width:1000px;margin:22px auto;padding:12px}
-.panel{background:white;padding:20px;border-radius:18px;margin-bottom:18px;box-shadow:0 5px 20px #21183e12}
-h2{font-size:19px;color:var(--main);border-bottom:1px solid #eee;padding-bottom:10px}
-label{display:block;font-weight:bold;font-size:14px;margin:13px 0 7px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ded4e9;border-radius:10px;background:#fdfcff;font:inherit;color:#302844}
-input[type=color]{height:48px;padding:5px}
-input[type=checkbox]{width:auto;margin-left:7px}
-textarea{min-height:90px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-button{border:0;border-radius:11px;padding:13px 17px;background:var(--main);color:white;font:inherit;cursor:pointer;margin:5px}
-button.secondary{background:#eee7f6;color:#593a87}
-.actions{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
-.preview{background:white;padding:15px;border-radius:15px;overflow:auto}
-.sheet{margin:auto;width:100%;max-width:650px;min-height:650px;background:#fffdf8;padding:25px;position:relative;box-shadow:0 3px 20px #0001;border:5px double var(--main);color:var(--ink);text-align:center}
-.sheet h1{font-size:30px;margin:22px 0}
-.sheet h2{border:0}
-.teacher{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--main);display:none;margin:15px auto}
-.cover-decoration{font-size:38px;margin:15px}
-.chip{display:inline-block;padding:7px 12px;border-radius:20px;background:#eee7f6;margin:4px}
-.info{background:#f0e9f8;border-right:5px solid var(--main);padding:13px;border-radius:9px;margin:15px 0;line-height:2}
-#fileInfo{font-size:13px;color:#72559a}
-#status{white-space:pre-wrap;line-height:2;color:#7651a4}
-small{color:#777}
+
+body{
+ margin:0;
+ font-family:'Cairo',sans-serif;
+ background:#d5c7b6;
+ color:var(--dark);
+}
+
+header{
+ background:var(--brown);
+ color:white;
+ padding:16px 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ border-bottom:4px solid var(--gold);
+}
+
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.logo span{color:#d9b58c}
+
+.header-info{
+ font-size:12px;
+ color:#eadbca;
+}
+
+.toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:9px;
+ padding:15px;
+ background:#e8ddcf;
+}
+
+button,.upload-label{
+ border:1px solid var(--brown);
+ background:var(--brown);
+ color:white;
+ padding:10px 17px;
+ border-radius:5px;
+ font-family:inherit;
+ cursor:pointer;
+ font-weight:700;
+ font-size:12px;
+}
+
+button:hover,.upload-label:hover{
+ background:#76543d;
+}
+
+button.light{
+ background:transparent;
+ color:var(--brown);
+}
+
+input[type=file]{display:none}
+
+.workspace{
+ display:flex;
+ gap:22px;
+ padding:25px;
+ justify-content:center;
+ align-items:flex-start;
+}
+
+.sidebar{
+ width:220px;
+ flex-shrink:0;
+ background:#f5ede2;
+ border:1px solid #a48c76;
+ padding:15px;
+ position:sticky;
+ top:15px;
+ border-radius:5px;
+}
+
+.sidebar h3{
+ color:var(--brown);
+ border-bottom:2px solid var(--gold);
+ padding-bottom:10px;
+}
+
+.chapter{
+ display:block;
+ width:100%;
+ text-align:right;
+ background:transparent;
+ color:var(--dark);
+ border:0;
+ border-bottom:1px solid #d6c8b8;
+ border-radius:0;
+ padding:10px 5px;
+}
+
+.chapter.active{
+ color:#986b43;
+ font-weight:900;
+}
+
+.pages{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:25px;
+}
+
+.page{
+ width:210mm;
+ min-height:148mm;
+ background:var(--paper);
+ border:2px solid var(--line);
+ padding:10mm;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 8px 25px #46372c40;
+}
+
+.page:before{
+ content:"";
+ position:absolute;
+ inset:4mm;
+ border:1px solid #a68a70;
+ pointer-events:none;
+}
+
+.page-inner{
+ position:relative;
+ z-index:1;
+}
+
+.page-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:2px solid var(--brown);
+ padding-bottom:8px;
+ margin-bottom:12px;
+}
+
+.page-header span{
+ font-size:10px;
+ color:#775b45;
+ font-weight:800;
+}
+
+.page-title{
+ font-size:25px;
+ font-weight:900;
+ color:var(--brown);
+ margin:8px 0;
+}
+
+.subtitle{
+ font-size:12px;
+ color:#80674f;
+}
+
+.section-title{
+ background:var(--brown);
+ color:white;
+ padding:6px 12px;
+ margin:13px 0 8px;
+ font-size:14px;
+ font-weight:800;
+ border-right:5px solid var(--gold);
+}
+
+.content{
+ font-size:12px;
+ line-height:2;
+ white-space:pre-wrap;
+}
+
+.content[contenteditable=true]{
+ outline:none;
+}
+
+.content:focus{
+ background:#fffaf2;
+}
+
+.science-box{
+ border:1px solid var(--brown);
+ padding:12px;
+ margin:10px 0;
+ background:#f0e5d6;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.info-card{
+ border:1px solid #90745b;
+ padding:10px;
+ background:#f5ecdf;
+}
+
+.info-card h4{
+ color:var(--brown);
+ margin:0 0 5px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:11px;
+ margin:10px 0;
+}
+
+td,th{
+ border:1px solid #70533e;
+ padding:7px;
+ text-align:center;
+}
+
+th{
+ background:var(--brown);
+ color:white;
+}
+
+.cover{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ min-height:125mm;
+}
+
+.cover-frame{
+ width:100%;
+ border:3px double var(--brown);
+ padding:22px;
+}
+
+.cover h1{
+ font-size:48px;
+ letter-spacing:5px;
+ color:var(--brown);
+ margin:0;
+}
+
+.cover h2{
+ font-size:24px;
+ margin:12px 0;
+}
+
+.cover-photo{
+ width:115px;
+ height:115px;
+ border-radius:50%;
+ object-fit:cover;
+ border:4px solid var(--gold);
+ margin:15px auto;
+ display:block;
+ background:#e2d5c6;
+}
+
+.author{
+ font-size:16px;
+ font-weight:900;
+ color:var(--brown);
+ margin-top:20px;
+}
+
+.page-number{
+ position:absolute;
+ bottom:6mm;
+ left:10mm;
+ font-size:10px;
+ color:#785c44;
+}
+
+.diagram{
+ border:1px dashed #97785c;
+ padding:15px;
+ text-align:center;
+ margin:10px 0;
+ background:#f4eadd;
+}
+
+.diagram img{
+ max-width:100%;
+ max-height:190px;
+ object-fit:contain;
+}
+
+.footer{
+ text-align:center;
+ font-size:9px;
+ color:#806b57;
+ border-top:1px solid #a68a70;
+ padding-top:6px;
+ margin-top:15px;
+}
+
+@media(max-width:900px){
+ .workspace{flex-direction:column;padding:10px}
+ .sidebar{width:100%;position:static}
+ .pages{width:100%;overflow-x:auto;align-items:flex-start}
+ .page{flex-shrink:0;transform-origin:top right}
+}
 
 @media print{
- header,.settings,.actions,.no-print{display:none!important}
- body{background:white}
- main{margin:0;padding:0;max-width:none}
- .preview{padding:0;overflow:visible}
- .sheet{max-width:none;width:100%;min-height:0;box-shadow:none;margin:0;border-radius:0;page-break-after:always}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<div style="font-size:38px">🎨📚</div>
-<h1>ملازم دراسية</h1>
-<p>منصة تصميم الملازم التعليمية والإنفوجرافيك</p>
-<div>Educational Design Studio</div>
-</header>
-
-<main>
-
-<div class="panel settings">
-<h2>📂 1. رفع الملفات والصور</h2>
-<label>ملف المحاضرة الأصلي</label>
-<input id="sourceFile" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg">
-<p id="fileInfo">لم يتم اختيار ملف بعد.</p>
-
-<label>صورة المدرس</label>
-<input id="teacherFile" type="file" accept="image/*">
-<small>اختاري صورة المدرس من هاتفك.</small>
-</div>
-
-<div class="panel settings">
-<h2>📚 2. المعلومات الدراسية</h2>
-<div class="grid">
-<div>
-<label>اسم الملزمة</label>
-<input id="bookTitle" value="ملزمتي الإبداعية">
-</div>
-<div>
-<label>اسم المدرس</label>
-<input id="teacherName" placeholder="اسم الأستاذ">
-</div>
-<div>
-<label>نوع المادة</label>
-<select id="subject">
-<option>الأحياء</option>
-<option>الكيمياء</option>
-<option>الفيزياء</option>
-<option>الرياضيات</option>
-<option>اللغة العربية</option>
-<option>اللغة الإنكليزية</option>
-<option>الاجتماعيات</option>
-<option>الحاسوب</option>
-<option>العلوم</option>
-<option>أخرى</option>
-</select>
-</div>
-<div>
-<label>المرحلة الدراسية</label>
-<select id="stage">
-<option>الابتدائية</option>
-<option>الأول المتوسط</option>
-<option>الثاني المتوسط</option>
-<option>الثالث المتوسط</option>
-<option>الرابع العلمي</option>
-<option>الخامس العلمي</option>
-<option>السادس العلمي</option>
-<option>السادس الأدبي</option>
-<option>الجامعة</option>
-<option>أخرى</option>
-</select>
-</div>
-<div>
-<label>السنة الدراسية</label>
-<input id="year" placeholder="2026 - 2027">
-</div>
-<div>
-<label>رقم الطبعة</label>
-<input id="edition" placeholder="الطبعة الأولى">
-</div>
-</div>
-</div>
-
-<div class="panel settings">
-<h2>📄 3. حجم الورق واتجاه الصفحة</h2>
-<div class="grid">
-<div>
-<label>حجم الورق</label>
-<select id="paper">
-<option value="A0">A0</option>
-<option value="A1">A1</option>
-<option value="A2">A2</option>
-<option value="A3">A3</option>
-<option value="A4" selected>A4</option>
-<option value="A5">A5</option>
-<option value="A6">A6</option>
-<option value="Letter">Letter</option>
-<option value="Legal">Legal</option>
-<option value="Tabloid">Tabloid</option>
-</select>
-</div>
-<div>
-<label>اتجاه الورق</label>
-<select id="orientation">
-<option value="portrait">عمودي - Portrait</option>
-<option value="landscape">أفقي - Landscape</option>
-</select>
-</div>
-<div>
-<label>هوامش الصفحات</label>
-<select id="margin">
-<option value="10">ضيقة</option>
-<option value="15" selected>متوسطة</option>
-<option value="20">واسعة</option>
-<option value="25">واسعة جداً</option>
-</select>
-</div>
-</div>
-</div>
-
-<div class="panel settings">
-<h2>🎨 4. الألوان والخطوط</h2>
-<div class="grid">
-<div>
-<label>اللون الرئيسي</label>
-<input type="color" id="primary" value="#7551a5">
-</div>
-<div>
-<label>لون العناوين</label>
-<input type="color" id="headingColor" value="#65418f">
-</div>
-<div>
-<label>لون النص</label>
-<input type="color" id="textColor" value="#302844">
-</div>
-<div>
-<label>لون الخلفية</label>
-<input type="color" id="backgroundColor" value="#fffdf8">
-</div>
-<div>
-<label>لون الإطار</label>
-<input type="color" id="frameColor" value="#a17ac3">
-</div>
-<div>
-<label>لون الزخارف</label>
-<input type="color" id="decorationColor" value="#d0a85b">
-</div>
-<div>
-<label>نوع الخط</label>
-<select id="font">
-<option value="Tahoma">Tahoma</option>
-<option value="Arial">Arial</option>
-<option value="Georgia">Georgia</option>
-<option value="serif">Serif</option>
-</select>
-</div>
-<div>
-<label>حجم الخط</label>
-<select id="fontSize">
-<option value="12">12 صغير</option>
-<option value="14" selected>14 متوسط</option>
-<option value="16">16 كبير</option>
-<option value="18">18 كبير جداً</option>
-</select>
-</div>
-</div>
-</div>
-
-<div class="panel settings">
-<h2>🖼️ 5. تصميم الغلاف والإطار</h2>
-<div class="grid">
-<div>
-<label>نمط الغلاف</label>
-<select id="coverStyle">
-<option value="luxury">فاخر ملكي</option>
-<option value="modern">عصري هندسي</option>
-<option value="nature">علمي وطبيعي</option>
-<option value="minimal">بسيط وأنيق</option>
-<option value="academic">أكاديمي كلاسيكي</option>
-</select>
-</div>
-<div>
-<label>شكل الإطار</label>
-<select id="frame">
-<option value="double">إطار مزدوج</option>
-<option value="solid">إطار كلاسيكي</option>
-<option value="dashed">إطار متقطع</option>
-<option value="dotted">إطار منقط</option>
-<option value="groove">إطار بارز</option>
-<option value="none">بدون إطار</option>
-</select>
-</div>
-<div>
-<label>زخرفة الصفحات</label>
-<select id="decoration">
-<option>زخارف هندسية</option>
-<option>زخارف نباتية</option>
-<option>زخارف علمية</option>
-<option>زخارف بسيطة</option>
-<option>بدون زخرفة</option>
-</select>
-</div>
-</div>
-<label>عبارة الغلاف</label>
-<input id="slogan" placeholder="رحلة العلم تبدأ من هنا">
-</div>
-
-<div class="panel settings">
-<h2>🧠 6. إعدادات الإنفوجرافيك العلمي</h2>
-<label>أنواع الرسومات المطلوبة</label>
-<div class="grid">
-<label><input type="checkbox" id="mind" checked> خرائط ذهنية</label>
-<label><input type="checkbox" id="charts" checked> مخططات بيانية</label>
-<label><input type="checkbox" id="illustrations" checked> رسومات علمية</label>
-<label><input type="checkbox" id="tables" checked> جداول مقارنة</label>
-<label><input type="checkbox" id="steps" checked> مخططات خطوات</label>
-<label><input type="checkbox" id="icons" checked> أيقونات توضيحية</label>
-</div>
-
-<label>وصف الصور والرسومات المطلوبة</label>
-<textarea id="visualNotes" placeholder="مثلاً: رسومات تشريحية، خلايا، أجهزة الجسم، تجارب كيميائية..."></textarea>
-
-<label>محتوى إضافي أو تعليمات</label>
-<textarea id="extra" placeholder="ملاحظات التصميم أو ترتيب الفصول..."></textarea>
-</div>
-
-<div class="panel settings">
-<h2>⚙️ 7. تجهيز التصميم</h2>
-<div class="actions">
-<button onclick="makePreview()">✨ إنشاء معاينة الغلاف</button>
-<button class="secondary" onclick="saveBrief()">📋 تحميل إعدادات المشروع</button>
-<button class="secondary" onclick="window.print()">🖨️ طباعة المعاينة</button>
-</div>
-<p id="status"></p>
-<small>إنشاء الملزمة كاملة من محتوى الملف وتوليد الصور العلمية يتطلب ربط خدمة ذكاء اصطناعي وخدمة معالجة ملفات.</small>
-</div>
-
-<div class="panel">
-<h2>👁️ معاينة الغلاف</h2>
-<div class="preview">
-<div class="sheet" id="sheet">
-<div class="cover-decoration">✦ ✧ ✦</div>
-<p id="previewStage">المرحلة الدراسية</p>
-<img id="teacherPreview" class="teacher" alt="صورة المدرس">
-<h1 id="previewTitle">ملزمتي الإبداعية</h1>
-<h2 id="previewSubject">الأحياء</h2>
-<div class="info">
-<strong id="previewTeacher">إعداد المدرس</strong>
-<p id="previewSlogan">رحلة العلم تبدأ من هنا</p>
-</div>
-<div class="chip">خرائط ذهنية</div>
-<div class="chip">إنفوجرافيك</div>
-<div class="chip">رسومات علمية</div>
-<div class="cover-decoration">✦ ✧ ✦</div>
-<p id="previewYear">2026 - 2027</p>
-</div>
-</div>
-</div>
-
-</main>
-
-<script>
-const $=id=>document.getElementById(id);
-
-const sizes={
-A0:[841,1189],A1:[594,841],A2:[420,594],
-A3:[297,420],A4:[210,297],A5:[148,210],
-A6:[105,148],Letter:[215.9,279.4],
-Legal:[215.9,355.6],Tabloid:[279.4,431.8]
-};
-
-let teacherURL='';
-
-$('sourceFile').addEventListener('change',()=>{
-const f=$('sourceFile').files[0];
-$('fileInfo').textContent=f?
-'تم اختيار: '+f.name+' ('+Math.round(f.size/1024)+' KB)':
-'لم يتم اختيار ملف بعد.';
-});
-
-$('teacherFile').addEventListener('change',()=>{
-const f=$('teacherFile').files[0];
-if(!f)return;
-if(teacherURL)URL.revokeObjectURL(teacherURL);
-teacherURL=URL.createObjectURL(f);
-$('teacherPreview').src=teacherURL;
-$('teacherPreview').style.display='block';
-});
-
-function makePreview(){
-const main=$('primary').value;
-const sheet=$('sheet');
-
-sheet.style.setProperty('--main',main);
-sheet.style.borderColor=$('frameColor').value;
-sheet.style.borderStyle=$('frame').value==='none'?'none':$('frame').value;
-sheet.style.background=$('backgroundColor').value;
-sheet.style.color=$('textColor').value;
-sheet.style.fontFamily=$('font').value;
-sheet.style.fontSize=$('fontSize').value+'px';
-
-$('previewTitle').textContent=$('bookTitle').value||'ملزمتي';
-$('previewTitle').style.color=$('headingColor').value;
-$('previewSubject').textContent=$('subject').value;
-$('previewSubject').style.color=$('headingColor').value;
-$('previewTeacher').textContent=$('teacherName').value||'إعداد المدرس';
-$('previewStage').textContent=$('stage').value;
-$('previewYear').textContent=$('year').value;
-$('previewSlogan').textContent=$('slogan').value;
-
-$('status').textContent='تم تحديث معاينة الغلاف بنجاح. يمكنك تعديل الخيارات وإعادة المعاينة.';
-}
-
-function saveBrief(){
-const fields={
-title:$('bookTitle').value,
-teacher:$('teacherName').value,
-subject:$('subject').value,
-stage:$('stage').value,
-year:$('year').value,
-edition:$('edition').value,
-paper:$('paper').value,
-orientation:$('orientation').value,
-margin:$('margin').value,
-primary:$('primary').value,
-heading:$('headingColor').value,
-text:$('textColor').value,
-background:$('backgroundColor').value,
-frameColor:$('frameColor').value,
-decorationColor:$('decorationColor').value,
-font:$('font').value,
-fontSize:$('fontSize').value,
-cover:$('coverStyle').value,
-frame:$('frame').value,
-decoration:$('decoration').value,
-slogan:$('slogan').value,
-visualNotes:$('visualNotes').value,
-extra:$('extra').value,
-graphics:{
-mind:$('mind').checked,
-charts:$('charts').checked,
-illustrations:$('illustrations').checked,
-tables:$('tables').checked,
-steps:$('steps').checked,
-icons:$('icons').checked
-}
-};
-
-const blob=new Blob([JSON.stringify(fields,null,2)],{type:'application/json'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='design-settings.json';
-a.click();
-URL.revokeObjectURL(url);
-
-$('status').textContent='تم تنزيل إعدادات التصميم.';
-}
-
-function printSetup(){
-let [w,h]=sizes[$('paper').value];
-
-if($('orientation').value==='landscape')[w,h]=[h,w];
-
-const old=$('dynamicPrint');
-if(old)old.remove();
-
-const style=document.createElement('style');
-style.id='dynamicPrint';
-style.textContent='@media print{@page{size:'+w+'mm '+h+'mm;margin:'+ $('margin').value+'mm}}';
-
-document.head.appendChild(style);
-}
-
-document.querySelectorAll('input,select,textarea').forEach(el=>{
-el.addEventListener('change',()=>{
-if(el.id!=='sourceFile'&&el.id!=='teacherFile')makePreview();
-});
-});
-
-makePreview();
-window.addEventListener('beforeprint',printSetup);
-</script>
-
-</body>
-</html>
+ @page{
+  size:A5 landscape;
+  margin:0;
+ }
+ b
