@@ -1,1 +1,141 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>BioGraph AI</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملازمي | مكتبتي الدراسية</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f5f3ff;
+ color:#292344;
+}
+header{
+ background:linear-gradient(135deg,#7054b8,#a78bdb);
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+ border-radius:0 0 30px 30px;
+}
+header h1{font-size:32px;margin:5px}
+header p{margin:12px 0 0}
+.container{max-width:850px;margin:auto;padding:20px}
+.search{
+ width:100%;padding:15px;
+ border:2px solid #ddd2f5;
+ border-radius:15px;
+ font-size:16px;
+ outline:none;
+ margin:15px 0 25px;
+}
+h2{color:#63469e}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:15px;
+}
+.card{
+ background:white;
+ border-radius:18px;
+ padding:22px 12px;
+ text-align:center;
+ box-shadow:0 4px 14px #0000000d;
+}
+.card .emoji{font-size:35px}
+.card h3{margin:12px 0;color:#65499e}
+.card a{
+ display:inline-block;
+ background:#7657b5;
+ color:white;
+ text-decoration:none;
+ padding:10px 16px;
+ border-radius:10px;
+ font-size:14px;
+}
+.card a:hover{background:#50358c}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#777;
+}
+#empty{display:none;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 ملازمي</h1>
+<p>كل ملازمك وموادك الدراسية في مكان واحد 💜</p>
+</header>
+
+<div class="container">
+<input class="search" id="search"
+placeholder="🔍 ابحثي عن مادة..."
+oninput="filterCards()">
+
+<h2>📖 المواد الدراسية</h2>
+
+<div class="grid" id="subjects">
+
+<div class="card">
+<div class="emoji">📐</div>
+<h3>الرياضيات</h3>
+<a href="math.pdf">عرض الملزمة</a>
+</div>
+
+<div class="card">
+<div class="emoji">📘</div>
+<h3>اللغة العربية</h3>
+<a href="arabic.pdf">عرض الملزمة</a>
+</div>
+
+<div class="card">
+<div class="emoji">🇬🇧</div>
+<h3>اللغة الإنكليزية</h3>
+<a href="english.pdf">عرض الملزمة</a>
+</div>
+
+<div class="card">
+<div class="emoji">🔬</div>
+<h3>العلوم</h3>
+<a href="science.pdf">عرض الملزمة</a>
+</div>
+
+<div class="card">
+<div class="emoji">🌍</div>
+<h3>الاجتماعيات</h3>
+<a href="social.pdf">عرض الملزمة</a>
+</div>
+
+<div class="card">
+<div class="emoji">💻</div>
+<h3>الحاسوب</h3>
+<a href="computer.pdf">عرض الملزمة</a>
+</div>
+
+</div>
+<p id="empty">لم يتم العثور على المادة 🔍</p>
+</div>
+
+<footer>
+صُنع بكل حب 💜 | موقع ملازمي
+</footer>
+
+<script>
+function filterCards(){
+ const value=document.getElementById('search').value.trim().toLowerCase();
+ const cards=document.querySelectorAll('.card');
+ let count=0;
+ cards.forEach(card=>{
+  const match=card.innerText.toLowerCase().includes(value);
+  card.style.display=match?'block':'none';
+  if(match)count++;
+ });
+ document.getElementById('empty').style.display=count?'none':'block';
+}
+</script>
+
+</body>
+</html>
